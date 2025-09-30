@@ -5,6 +5,7 @@
 **Status**: Em desenvolvimento
 
 ## 📋 Índice
+
 1. [Visão Geral](#1-visão-geral)
 2. [Arquitetura e Stack Tecnológica](#2-arquitetura-e-stack-tecnológica)
 3. [Estrutura do Projeto](#3-estrutura-do-projeto)
@@ -23,9 +24,11 @@
 ## 1. Visão Geral
 
 ### 1.1 Objetivo
+
 Desenvolver uma plataforma SaaS multi-tenant para gestão imobiliária completa, com CRM integrado, sites white-label personalizáveis e sistema hierárquico de imobiliárias (master + filiais).
 
 ### 1.2 Características Principais
+
 - **Multi-tenancy**: Isolamento completo de dados por tenant.
 - **White-label**: Sites personalizáveis por domínio.
 - **Hierarquia**: Master (imobiliária principal) + Filiais.
@@ -39,11 +42,13 @@ Desenvolver uma plataforma SaaS multi-tenant para gestão imobiliária completa,
 ### 2.1 Backend
 
 #### Core
+
 - **Runtime**: Node.js 20.x LTS
 - **Framework**: NestJS 10.x (modular, DI, guards, interceptors, pipes)
 - **ORM**: Prisma 5.x (multi-schema, migrations, type-safe)
 
 #### Banco de Dados
+
 - **Produção**: Supabase (PostgreSQL 15+)
   - Connection pooling (PgBouncer)
   - Row Level Security (RLS)
@@ -51,12 +56,14 @@ Desenvolver uma plataforma SaaS multi-tenant para gestão imobiliária completa,
 - **Desenvolvimento**: PostgreSQL 15 (Docker)
 
 #### Cache e Filas
+
 - **Redis 7.x**: sessões, cache, rate limiting.
 - **BullMQ**: jobs assíncronos (emails, notificações, imagens, portais).
 
 ### 2.2 Frontend
 
 #### Web CRM
+
 - **Framework**: Next.js 15.x (App Router)
 - **UI Library**: React 19
 - **Formulários**: React Hook Form + Zod
@@ -65,6 +72,7 @@ Desenvolver uma plataforma SaaS multi-tenant para gestão imobiliária completa,
 - **Validação**: Zod alinhado ao backend
 
 #### Sites White-label
+
 - **Framework**: Next.js 15.x (App Router)
 - **Rendering**: SSR + ISR (Incremental Static Regeneration)
 - **SEO**: next-seo + sitemap dinâmico
@@ -73,9 +81,11 @@ Desenvolver uma plataforma SaaS multi-tenant para gestão imobiliária completa,
 ### 2.3 Monorepo
 
 #### Gerenciador
+
 - **Turborepo** ou **Nx** para cache de build, orquestração de tasks e dependency graph.
 
 #### Estrutura Proposta
+
 ```
 crm/
 ├── apps/
@@ -107,6 +117,7 @@ crm/
 ## 3. Estrutura do Projeto
 
 ### 3.1 Backend (apps/api)
+
 ```
 apps/api/
 ├── src/
@@ -147,6 +158,7 @@ apps/api/
 ```
 
 ### 3.2 Frontend CRM (apps/web)
+
 ```
 apps/web/
 ├── src/
@@ -169,6 +181,7 @@ apps/web/
 ```
 
 ### 3.3 Site White-label (apps/site-wl)
+
 ```
 apps/site-wl/
 ├── src/
@@ -187,6 +200,7 @@ apps/site-wl/
 ### 4.1 Autenticação e Autorização
 
 #### JWT Strategy
+
 ```typescript
 {
   sub: userId,
@@ -205,19 +219,20 @@ apps/site-wl/
 - **Blacklist** de tokens em Redis.
 
 #### Roles e Permissões (RBAC)
+
 ```typescript
 enum Role {
-  OWNER = 'owner',
-  ADMIN = 'admin',
-  GESTOR = 'gestor',
-  CORRETOR = 'corretor'
+  OWNER = "owner",
+  ADMIN = "admin",
+  GESTOR = "gestor",
+  CORRETOR = "corretor",
 }
 
 const permissions = {
-  OWNER: ['*'],
-  ADMIN: ['tenants:*', 'users:*'],
-  GESTOR: ['properties:*', 'leads:*'],
-  CORRETOR: ['properties:read', 'leads:manage']
+  OWNER: ["*"],
+  ADMIN: ["tenants:*", "users:*"],
+  GESTOR: ["properties:*", "leads:*"],
+  CORRETOR: ["properties:read", "leads:manage"],
 };
 ```
 
@@ -283,6 +298,7 @@ Modelos principais definidos em Prisma para Tenants, Users, UserBranch, Properti
 - **Endpoints**: CRUD completo de leads, movimentação de stage, atribuição, notas, atividades, conversão, perda, webhook de entrada.
 
 ### 6.2 Módulo de Autenticação
+
 Endpoints: `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/mfa/enable`, `/auth/mfa/verify`.
 
 ### 6.3 Módulo de Imóveis
@@ -308,33 +324,35 @@ Endpoints: `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/a
 ### 8.1 Site Institucional (Marketing/Landing Page)
 
 #### 8.1.1 Paleta de Cores
+
 ```css
 :root {
   /* Primary - Azul Escuro */
-  --primary-900: #0A1628;
-  --primary-800: #0F2340;
-  --primary-700: #1A3A5C;
-  --primary-600: #2E5984;
-  --primary-500: #4B7BA8;
+  --primary-900: #0a1628;
+  --primary-800: #0f2340;
+  --primary-700: #1a3a5c;
+  --primary-600: #2e5984;
+  --primary-500: #4b7ba8;
 
   /* Accent - Azul Vibrante */
-  --accent-500: #3B82F6;
-  --accent-600: #2563EB;
+  --accent-500: #3b82f6;
+  --accent-600: #2563eb;
 
   /* Neutral */
-  --gray-50: #F9FAFB;
-  --gray-100: #F3F4F6;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
   --gray-900: #111827;
 
   /* Semantic */
-  --success: #10B981;
-  --warning: #F59E0B;
-  --error: #EF4444;
-  --info: #3B82F6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
 }
 ```
 
 #### 8.1.2 Estrutura da Landing Page
+
 ```
 Landing Page (/)
 ├── Header/Navbar
@@ -353,12 +371,14 @@ Landing Page (/)
 ```
 
 #### 8.1.3 Animações e Interações
+
 - **Smooth scroll**: utilitário JS com `scrollIntoView`.
 - **Framer Motion**: variantes `fadeInUp`, `staggerChildren` para animações on-scroll.
 
 ### 8.2 Painel Administrativo (CRM)
 
 #### 8.2.1 Layout Structure
+
 ```
 Dashboard Layout
 ├── Sidebar (280px)
@@ -372,20 +392,24 @@ Dashboard Layout
 ```
 
 #### 8.2.2 Tema Dark/Light
+
 - **Contexto** com `ThemeProvider` custom (localStorage + classe `light/dark`).
 - **Tema Toggle** com ícones `Sun/Moon` (lucide-react) e estilos responsivos.
 
 #### 8.2.3 Variáveis CSS
+
 - Definição de tokens (`--background`, `--foreground`, `--card`, `--primary`, `--sidebar`, `--border`, `--radius`) para tema claro/escuro.
 - Uso de Tailwind `@layer base` para aplicar `bg-background` e `text-foreground` globais.
 
 #### 8.2.4 Componentes Responsivos
+
 - **DashboardLayout** com sidebar desktop, overlay mobile, top bar e main responsivo.
 - Breakpoints Tailwind: `sm (640)`, `md (768)`, `lg (1024)`, `xl (1280)`, `2xl (1536)`.
 
 ### 8.3 Site White-label (Clientes Finais)
 
 #### 8.3.1 Estrutura de Páginas
+
 ```
 Home (/)
 ├── Hero com busca
@@ -413,6 +437,7 @@ Contato (/contato)
 ```
 
 #### 8.3.2 Configuração de Tema por Tenant
+
 - Funções `getTenantConfig` (fetch por domínio) e `applyTheme` (CSS custom properties, fontes, CSS customizado).
 - Config abrange cores, logo, favicon, fontes, CSS adicional, contato, redes sociais, SEO.
 
@@ -421,12 +446,15 @@ Contato (/contato)
 ## 9. Configurações e Variáveis de Ambiente
 
 ### 9.1 Backend (.env)
+
 Variáveis principais: `NODE_ENV`, `PORT`, `APP_URL`, `DATABASE_URL`, `DIRECT_URL`, `REDIS_URL`, segredos JWT, credenciais S3/Cloudinary, SMTP, WhatsApp API, Sentry, rate limiting, CORS.
 
 ### 9.2 Frontend CRM (.env.local)
+
 `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_WS_URL`, `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_GOOGLE_MAPS_KEY`, `NEXT_PUBLIC_SENTRY_DSN`.
 
 ### 9.3 Site White-label (.env.local)
+
 `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_KEY`, `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`.
 
 ---
@@ -434,26 +462,31 @@ Variáveis principais: `NODE_ENV`, `PORT`, `APP_URL`, `DATABASE_URL`, `DIRECT_UR
 ## 10. Documentação e Padrões
 
 ### 10.1 Swagger/OpenAPI
+
 - Configuração em `main.ts` (NestJS) com `DocumentBuilder` (titulo, descrição, versão, bearer auth, api key, tags).
 - Swagger UI servido em `/api/docs` com customizações (persist auth, request duration, doc expansion none, filter, request headers).
 
 ### 10.2 Padrões de Código
 
 #### Backend (NestJS)
+
 - Serviços com comentários de responsabilidades e `@throws`.
 - Arquivos até 500 linhas, métodos privados com prefixo `private`, comentários em português, nomes em inglês.
 
 #### Frontend (React/Next.js)
+
 - Hooks documentados (ex.: `useLeads` com websocket e drag & drop).
 - Atualização otimista com fallback, toast em erros, React Query + Zustand.
 
 ### 10.3 Testes
 
 #### Backend (Jest + Supertest)
+
 - Exemplos de testes para `PropertiesService` (código único, permissões, mocks Prisma).
 - Comandos: `npm test`, `npm test -- --coverage`.
 
 #### Frontend (Jest + React Testing Library)
+
 - Testes de renderização de colunas, drag-and-drop de Kanban.
 - Comandos: `npm test`, `npm test -- --watch`.
 
@@ -462,6 +495,7 @@ Variáveis principais: `NODE_ENV`, `PORT`, `APP_URL`, `DATABASE_URL`, `DIRECT_UR
 ## 11. Roadmap de Desenvolvimento
 
 ### MVP (Fase 1 - 2 meses)
+
 - [x] Estrutura do monorepo
 - [x] Setup Docker + Docker Compose
 - [x] Modelo de dados Prisma
@@ -477,6 +511,7 @@ Variáveis principais: `NODE_ENV`, `PORT`, `APP_URL`, `DATABASE_URL`, `DIRECT_UR
 - [ ] Documentação Swagger
 
 ### Fase 2 (1-2 meses)
+
 - [ ] WebSockets tempo real CRM
 - [ ] Relatórios e dashboards
 - [ ] Sistema de notificações
@@ -487,6 +522,7 @@ Variáveis principais: `NODE_ENV`, `PORT`, `APP_URL`, `DATABASE_URL`, `DIRECT_UR
 - [ ] Testes automatizados (70%+ coverage)
 
 ### Fase 3 (2-3 meses)
+
 - [ ] Integração com portais (ZAP, OLX, VivaReal)
 - [ ] Automação de marketing
 - [ ] Contratos digitais e assinatura
@@ -499,6 +535,7 @@ Variáveis principais: `NODE_ENV`, `PORT`, `APP_URL`, `DATABASE_URL`, `DIRECT_UR
 ## 12. Recursos Adicionais
 
 ### Comandos Úteis
+
 ```bash
 # Desenvolvimento
 yarn dev              # Rodar todos os apps
@@ -531,7 +568,9 @@ yarn format           # Prettier
 ```
 
 ### Links Importantes
+
 - **Swagger UI**: http://localhost:4000/api/docs
 - **Prisma Studio**: http://localhost:5555
 - **CRM**: http://localhost:3000
 - **Site WL**: http://localhost:3001
+  g
